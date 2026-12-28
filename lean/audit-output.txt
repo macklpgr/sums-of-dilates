@@ -1,0 +1,94 @@
+# Lean 4.33.1, Mathlib v4.33.1, 28 December 2026
+# lake env lean Audit.lean
+@cardinality : ∀ {G : Type} [inst : AddCommGroup G] {H : ℕ},
+  2 ^ 16 ≤ H →
+    ∀ {a b : ℤ},
+      a.natAbs ≤ H →
+        b.natAbs ≤ H →
+          ∀ {A B : Finset G},
+            A.Nonempty →
+              B.Nonempty →
+                have N := √(↑A.card * ↑B.card);
+                have K := ↑(dilates 1 1 A B).card / N;
+                ↑(dilates a b A B).card ≤ N * K ^ (bin ↑H + 473 * √(bin ↑H) + 952)
+'Projections.Dilate.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cardinality_lower : ∀ {a b : ℤ} {H : ℕ} {T : ℝ},
+  2 ≤ H →
+    a.natAbs.Coprime b.natAbs →
+      max a.natAbs b.natAbs = H →
+        (∀ (A : Finset ℤ),
+            A.Nonempty →
+              Real.log ↑(dilates a b A A).card ≤
+                Real.log ↑A.card + T * (Real.log ↑(dilates 1 1 A A).card - Real.log ↑A.card)) →
+          Real.log ↑H / Real.log 2 ≤ T
+'Projections.Dilate.cardinality_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.cardinality : ∀ {G : Type} [inst : AddCommGroup G] (w : List ℤ) {A : Finset G},
+  A.Nonempty →
+    ∀ {r j : ℕ} {x : ℝ},
+      Many.fits r w →
+        w.length ≤ 2 ^ j →
+          0 < x →
+            ↑(Many.sumset w A).card ≤
+              ↑A.card * (↑(dilates 1 1 A A).card / ↑A.card) ^ (↑w.length + Many.budget w.length r j x)
+'Projections.Dilate.Many.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.entropy_sum : ∀ {G : Type} [inst : AddCommGroup G] (P : Projections.Dilate.Dist G) (w : List ℤ) {r j : ℕ} {x : ℝ},
+  Many.fits r w → w.length ≤ 2 ^ j → 0 < x → (Many.roll P (Dist.point 0) w).H ≤ P.H + Many.budget w.length r j x * d P P
+'Projections.Dilate.Many.entropy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.cardinality : ∀ {G : Type} [inst : AddCommGroup G] (w : List ℤ) {A : Finset G},
+  A.Nonempty →
+    ∀ {r : ℕ},
+      Many.fits r w →
+        ↑(Many.sumset w A).card ≤ ↑A.card * (↑(dilates 1 1 A A).card / ↑A.card) ^ (↑r + Anchor.err w.length r)
+'Projections.Dilate.Anchor.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.maximal : ∀ {G : Type} [inst : AddCommGroup G] (P : Projections.Dilate.Dist G) (w : List ℤ) {r : ℕ},
+  Many.fits r w → (Many.roll P (Dist.point 0) w).H ≤ P.H + (↑r + Anchor.err w.length r) * D true P P
+'Projections.Dilate.Anchor.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.independent : ∀ {G : Type} [inst : AddCommGroup G] (P : Projections.Dilate.Dist G) (w : List ℤ) {r : ℕ},
+  Many.fits r w → (Many.roll P (Dist.point 0) w).H ≤ P.H + (2 * ↑r + Anchor.err w.length r) * d P P
+'Projections.Dilate.Anchor.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@maximal_output : ∀ {α G : Type} [inst : AddCommGroup G] {H : ℕ},
+  2 ^ 16 ≤ H →
+    ∀ {a b : ℤ},
+      a.natAbs ≤ H →
+        b.natAbs ≤ H →
+          ∀ (P : Projections.Dilate.Dist α) (x y : α → G),
+            (P.map fun z => a • x z + b • y z).H ≤
+              M (P.map x) (P.map y) + (bin ↑H + 473 * √(bin ↑H) + 952) * D true (P.map x) (P.map y)
+'Projections.Dilate.maximal_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@independent_output : ∀ {α G : Type} [inst : AddCommGroup G] {H : ℕ},
+  2 ^ 1024 ≤ H →
+    ∀ {a b : ℤ},
+      a.natAbs ≤ H →
+        b.natAbs ≤ H →
+          ∀ (P : Projections.Dilate.Dist α) (x y : α → G),
+            (P.map fun z => a • x z + b • y z).H ≤
+              M (P.map x) (P.map y) + (2 * bin ↑H + 91 * bin (bin ↑H) + 192) * d (P.map x) (P.map y)
+'Projections.Dilate.independent_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@independent_lower : ∀ {a b : ℤ} {H : ℕ} {C : ℝ},
+  2 ^ 16 ≤ H →
+    a.natAbs.Coprime b.natAbs →
+      max a.natAbs b.natAbs = H →
+        0 ≤ C →
+          (∀ (P : Projections.Dilate.Dist ℤ), ((P.sc a).cv (P.sc b)).H ≤ P.H + C * d P P) →
+            2 * bin ↑H - 10 * √(bin ↑H) - 2 ≤ C
+'Projections.Dilate.independent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_card_minus : ∀ {G : Type} [inst : AddCommGroup G] (t : ℕ) {A B : Finset G},
+  A.Nonempty →
+    B.Nonempty →
+      have N := √(↑A.card * ↑B.card);
+      have K := ↑(dilates 1 1 A B).card / N;
+      ↑(dilates 1 (-2 ^ t) A B).card ≤ N * K ^ (↑t + 41)
+'Projections.Dilate.dyadic_card_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_card_plus : ∀ {G : Type} [inst : AddCommGroup G] (t : ℕ) {A B : Finset G},
+  A.Nonempty →
+    B.Nonempty →
+      have N := √(↑A.card * ↑B.card);
+      have K := ↑(dilates 1 1 A B).card / N;
+      ↑(dilates 1 (2 ^ t) A B).card ≤ N * K ^ (↑t + 44)
+'Projections.Dilate.dyadic_card_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_independent_minus : ∀ {G : Type} [inst : AddCommGroup G] (t : ℕ) (P Q : Projections.Dilate.Dist G),
+  (P.cv (Q.sc (-2 ^ t))).H ≤ M P Q + (2 * ↑t + 188) * d P Q
+'Projections.Dilate.dyadic_independent_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+# lake env leanchecker on each of the 137 modules in Projections/
+all 137 modules replayed in the kernel without error

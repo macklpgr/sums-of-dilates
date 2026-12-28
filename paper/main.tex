@@ -1,0 +1,472 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor,enumitem}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Sharp leading exponents for sums of dilates},
+pdfauthor={Mack Grenfell},
+pdfsubject={Upper bounds for sums of dilates in terms of the doubling constant},
+linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Sharp leading exponents for sums of dilates}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}
+{1.35ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\newtheoremstyle{plainer}{7pt}{7pt}{}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{plainer}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ex}{\mathbf E}
+\newcommand{\Ent}{\mathbb H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{d^{*}}
+\newcommand{\X}{\mathbf X}
+\newcommand{\Y}{\mathbf Y}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{22}{27}\selectfont Sharp leading exponents for sums of dilates\par}
+\vspace{4mm}
+Mack Grenfell\\[1mm]
+28 December 2026
+\end{center}
+\vspace{2mm}
+
+\begin{abstract}\noindent
+For a finite set $A$ in an abelian group and an integer $\lambda$ let $\lambda\cdot A=\{\lambda a:a\in A\}$, and let $K=|A+A|/|A|$. We prove that
+\[
+|a\cdot A+b\cdot A|\le K^{\,\log_2H+O(\sqrt{\log H})}|A|
+\]
+for all integers $a,b$ with $|a|,|b|\le H$, $H\ge2$. Intervals show that the coefficient $1$ of $\log_2H$ is best possible. For $k$ integers $\lambda_i$ with $|\lambda_i|<2^r$ we prove
+\[
+|\lambda_1\cdot A+\dots+\lambda_k\cdot A|\le K^{\,r+O(\sqrt{kr}+k\log 2k)}|A| ,
+\]
+again with a sharp leading term when $k\log 2k=o(r)$, and, for $r$ comparable to $k\ge3$, the exponent $O(k\log k/\log\log k)$. This comes close to a question of Bukh from 2008, who asked for $O(k)$. His question remains open. There are analogous results for two different sets and for Shannon entropy. All of them follow from one extremal argument with entropy. The bounds for sets are also proved in Lean, with explicit constants.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ be an abelian group, which may have torsion. For a finite nonempty set $A\subset G$ and $\lambda\in\Z$ write $\lambda\cdot A=\{\lambda a:a\in A\}$. If $|A+A|\le K|A|$, then Pl\"unnecke's inequality bounds $|\lambda_1\cdot A+\dots+\lambda_k\cdot A|$ by $K^{\sum|\lambda_i|}|A|$. Bukh \cite[Theorem~3]{Bukh} replaced the exponent by
+\[
+7+12\sum_{i=1}^k\log_2(1+|\lambda_i|),
+\]
+and noted that the logarithmic dependence on $\lambda_i$ is optimal, by intervals, but the constants $7$ and $12$ are not. For $|\lambda_i|\le 2^r$ this gives an exponent of order $kr$. Bush and Zhao \cite{BZ} improved it to $7rk/\ln(r+k)$ if $r$ and $k$ are large and $\min(r+1,k)\ge10(\ln\max(r+1,k))^2$. For small coefficients there is more precise work, starting with the bound $|A+2\cdot A|\le K^{3-1/20}|A|$ of Hanson and Petridis \cite{HP}. See \cite{CPS} for constructions.
+
+Here we determine the leading term of the best exponent for two dilates, and for $k$ dilates if $r$ is much larger than $k\log 2k$. Throughout, $\log_2$ is the logarithm to base $2$ and $\log$ is the natural logarithm. The first result allows two different sets.
+
+\begin{thm}\label{two}
+Let $A,B$ be finite nonempty subsets of an abelian group, put $N=\sqrt{|A||B|}$ and $K=|A+B|/N$, and let $a,b$ be integers with $|a|,|b|\le H$, where $H\ge2^{16}$ is an integer. Then, with $L=\log_2H$,
+\[
+|a\cdot A+b\cdot B|\le N\,K^{\,L+473\sqrt L+952}.
+\]
+\end{thm}
+
+\begin{thm}\label{many}
+Let $A$ be a finite nonempty subset of an abelian group, $K=|A+A|/|A|$, and let $\lambda_1,\dots,\lambda_k$ be integers with $|\lambda_i|<2^r$, where $k,r\ge1$. Then
+\[
+|\lambda_1\cdot A+\dots+\lambda_k\cdot A|\le K^{E}|A|\qquad\text{with}\qquad
+E=r+400\sqrt{kr}+\bigl(500+4\lceil\log_2k\rceil\bigr)k .
+\]
+\end{thm}
+
+\begin{thm}\label{near}
+In the situation of Theorem~\ref{many} let $j\ge0$ be an integer with $k\le2^j$ and let $x>0$ be real. Then the same bound holds with
+\[
+E=41k+\frac{3kj}x+(6j+42r)\,e^x .
+\]
+In particular, if $k\ge3$ and $r\le k$, then $|\lambda_1\cdot A+\dots+\lambda_k\cdot A|\le K^{O(k\log k/\log\log 3k)}|A|$ with an absolute implied constant.
+\end{thm}
+
+For the last statement take $j=\lceil\log_2k\rceil$ and $x=\frac12\log(1+j)$. Theorem~\ref{many} already gives $O(k\log k)$ in this range, so all that Theorem~\ref{near} adds is the factor $\log\log 3k$. The Bush--Zhao bound is $O(k^2/\log k)$ for $r=k$.
+
+\medskip\noindent\textbf{Lower bounds.} Let $a,b$ be coprime integers with $\max(|a|,|b|)=H\ge2$ and let $A=\{0,1,\dots,H-1\}$. If $ax+by=ax'+by'$ with $x,x',y,y'\in A$, then $(x-x',y-y')$ is a multiple of $(b,-a)$, so it is zero. Hence $|a\cdot A+b\cdot A|=H^2$, while $|A+A|=2H-1$, and
+\begin{equation}\label{interval}
+\frac{|a\cdot A+b\cdot A|}{|A|}=H=K^{\,\log H/\log(2-1/H)},\qquad \frac{\log H}{\log(2-1/H)}>\log_2H .
+\end{equation}
+So the coefficient $1$ of $L$ in Theorem~\ref{two} cannot be lowered. Since a sum of $k$ dilates is at least as large as the sum of two of them, the same example with $a=2^r-1$ and $b=1$ shows for every $k\ge2$ that the exponent in Theorem~\ref{many} must be at least $\log_2(2^r-1)$. Thus the leading term $r$ is right when $k\log2k=o(r)$. Secondly, let $A=\{e_1,\dots,e_n\}$ be a basis of $\Z^n$ and let the $\lambda_i$ be nonzero. Then $|A+A|=n(n+1)/2$, and the sums $\sum\lambda_ie_{j_i}$ with distinct $j_i$ have at least $\binom nk$ different values. As $n\to\infty$ this shows that the exponent must be at least $k-1$. So for $k\ge2$ it must be at least $c(k+r)$ with an absolute constant $c>0$.
+
+\medskip\noindent\textbf{Bukh's question.} Bukh \cite[Question~14]{Bukh} asks whether $|\lambda_i|\le2^k$ for $i=1,\dots,k$ implies $|\lambda_1\cdot A+\dots+\lambda_k\cdot A|\le K^{Ck}|A|$ with an absolute constant $C$. By the last remark this would be of the right order. Theorem~\ref{near} misses it by the factor $\log k/\log\log k$. We do not answer the question.
+
+\medskip\noindent\textbf{Entropy.} We prove these theorems for entropies. All random variables take finitely many values. Let $\Ent$ denote Shannon entropy in nats. For laws $P,Q$ on $G$ put $M(P,Q)=\frac12(\Ent(P)+\Ent(Q))$ and
+\begin{align*}
+d[P;Q]&=\Ent(X-Y)-M(P,Q)\qquad\text{for independent }X\sim P,\ Y\sim Q,\\
+\ds[P;Q]&=\max\ \Ent(X-Y)-M(P,Q)\qquad\text{over all joint laws with }X\sim P,\ Y\sim Q .
+\end{align*}
+The first is the entropic Ruzsa distance \cite{Tao}, the second its maximal form \cite{GMT}. The maximum exists because $\Ent(X-Y)$ is continuous on the compact set of couplings. Both are symmetric, and $0\le d\le\ds$.
+
+\begin{thm}\label{entropy}
+Let $P,Q$ be laws on an abelian group, let $\lambda_1,\dots,\lambda_k$ be integers with $|\lambda_i|<2^r$, where $k,r\ge1$, and let $X_1,\dots,X_k$ be independent random variables, each with law $P$ or law $Q$. Put $u=\lceil\log_2k\rceil$, $T=\lambda_1X_1+\dots+\lambda_kX_k$ and $E_0=13\sqrt{kr}+(75+3u)k$. Then
+\begin{align}
+\Ent(T)&\le M(P,Q)+(r+E_0)\,\ds[P;Q],\label{e1}\\
+\Ent(T)&\le M(P,Q)+(2r+E_0)\,d[P;Q],\label{e2}\\
+\Ent(T)&\le M(P,Q)+\Bigl(36k+\frac{ku}x+(3u+18r)e^x\Bigr)\,\ds[P;Q]\label{e3}
+\end{align}
+where \eqref{e3} holds for every real $x>0$.
+\end{thm}
+
+If the $X_i$ are dependent, the bounds hold with an additional term $2k\,d[P;Q]$. To see this, replace the $X_i$ one after the other by independent copies, with Lemma~\ref{dist}(iii) below. The leading coefficient $1$ in \eqref{e1} is best possible by \eqref{interval}, with $P=Q$ uniform on $\{0,\dots,H-1\}$, since then $\ds[P;P]\le\log(2H-1)-\log H<\log2$ and $\Ent(aX_1+bX_2)=2\log H$. The coefficient $2$ in \eqref{e2} is also best possible, see Proposition~\ref{lower}. So the change of normalization costs exactly a factor $2$ to leading order.
+
+Logarithmic bounds for the entropy of dilates were known. Wu, Shamai and Verd\'u proved one, which is quoted in \cite{MW} as
+\[
+\Ent(pX+qY)-\Ent(X+Y)\le(7\lfloor\log|p|\rfloor+7\lfloor\log|q|\rfloor+2)\bigl(2\Ent(X+Y)-\Ent(X)-\Ent(Y)\bigr)
+\]
+for independent $X,Y$ and nonzero integers $p,q$. A version for general groups is in \cite[Theorem~8]{MK}, and Gowers, Green, Manners and Tao \cite[Lemma~A.3]{GGMT} have $\Ent(X-aY)\le\Ent(X)+(4+10\lfloor\log_2|a|\rfloor)\,d[X;Y]$ for all abelian groups. Their proof cancels auxiliary independent copies, as we do in Lemma~\ref{basic}(iii). We searched arXiv and the general web and know of no earlier determination of the leading constants above, and of no earlier improvement of \cite{BZ} in the range of Theorem~\ref{near}.
+
+\medskip\noindent\textbf{The idea.} Fix $k$ and $r$ and look at laws $P,Q$ for which the ratio of the left-hand side to $\ds[P;Q]$, suitably centred, is almost as large as possible. Take many independent copies, and condition on one linear combination $W$ of them. The conditional laws cannot have a larger ratio. It follows that $\ds[W;W]$ is hardly larger than $\ds[P;Q]$. So the entropy of a sum of $2^j$ copies grows by only about $\ds[P;Q]$ with every doubling. We then write the coefficients to base $2^t$ and hide all digits in the noise given by such sums. The point that makes the leading constant sharp for many dilates is to choose a target in which all but one of the inputs are charged separately. Then the loss in the conditioning does not depend on the number of copies.
+
+\medskip\noindent\textbf{What Lean covers.} Theorems~\ref{two} and~\ref{many} and the first statement of Theorem~\ref{near} have been proved in Lean~4 exactly as stated, and so have the lower bound from \eqref{interval} and several entropy versions. Section~\ref{lean} gives the details. The proofs written below are complete and do not use Lean. They are shorter than the formal ones and give smaller constants, but in this form they have not been formalized.
+
+\section{Entropy inequalities}
+
+We use the submodularity of entropy in the following form. If a random variable $T$ is a function of $U$ and also a function of $V$, then
+\begin{equation}\label{sub}
+\Ent(T)+\Ent(U,V)\le\Ent(U)+\Ent(V).
+\end{equation}
+
+\begin{lem}\label{basic}
+Let all variables take values in abelian groups.
+\begin{enumerate}
+\item If $X,Y,Z$ are independent, then $\Ent(X+Y+Z)-\Ent(X+Y)\le\Ent(X+Z)-\Ent(X)$.
+\item If $X,N,N'$ are independent and $a,b\in\Z$, then
+\[
+\begin{aligned}
+\Ent(N+N'&+(a+b)X)-\Ent(N+N')\\
+&\le\bigl[\Ent(N+aX)-\Ent(N)\bigr]+\bigl[\Ent(N'+bX)-\Ent(N')\bigr].
+\end{aligned}
+\]
+\item Let $(U,V)$ have any joint law, let $N$ be independent of $(U,V)$, and let $J$ be a homomorphism from the group of $V$ and $N$ to that of $U$. Then
+\[
+\Ent(U-JV)+\Ent(N)\le\Ent(U+JN)+\Ent(V+N).
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Apply \eqref{sub} three times. For (i) the two observations are $(X+Y,Z)$ and $(X+Z,Y)$. Each determines $X+Y+Z$, and together they determine $X,Y,Z$. For (ii) they are $(X,N+N')$ and $(N+aX,N'+bX)$, which determine $T=N+N'+(a+b)X$, and together determine $X,N,N'$. This gives $\Ent(T)+\Ent(X)+\Ent(N)+\Ent(N')\le\Ent(X)+\Ent(N+N')+\Ent(N+aX)+\Ent(N'+bX)$. For (iii) they are $(U,V)$ and $(U+JN,V+N)$. Here $U-JV=(U+JN)-J(V+N)$, and together the observations determine $U,V,N$.
+\end{proof}
+
+\begin{lem}\label{dist}
+Let $P,Q,R$ be laws on an abelian group and let $X\sim P$, $Y\sim Q$ be independent.
+\begin{enumerate}
+\item $d[P;R]\le d[P;Q]+d[Q;R]$. In particular $d[P;P]\le2d[P;Q]$.
+\item $|\Ent(P)-\Ent(Q)|\le2d[P;Q]$, and so $\Ent(X-Y)-\Ent(Y)\le2d[P;Q]$.
+\item Let $X'\sim P$ and $W$ have any joint law, let $Y'\sim Q$ be independent of $W$, and let $a\in\Z$. Then $\Ent(aX'+W)\le\Ent(aY'+W)+\Ent(X-Y)-\Ent(Y)$. The last two terms add up to at most $2d[P;Q]$, and to $d[P;P]$ if $Q=P$.
+\item $\Ent(X+Y)\le M(P,Q)+3d[P;Q]$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Part (i) is Lemma~\ref{basic}(iii) with $J=1$, $U\sim P$, $V\sim R$ and $-N\sim Q$, all independent. For (ii) note that $\Ent(X-Y)\ge\max(\Ent(X),\Ent(Y))$, since $X$ and $Y$ are independent. The second claim follows as $\Ent(X-Y)-\Ent(Y)=d[P;Q]+\frac12(\Ent(P)-\Ent(Q))$. For (iii) take $Y'$ independent of $(X',W)$ and use Lemma~\ref{basic}(iii) with $U=W$, $V=-X'$, $N=Y'$ and multiplication by $a$. The last claim is (ii) and the definition of $d$.
+
+Part (iv) is known \cite{Tao}. For completeness, let $(X_1,Y_1)$ and $(X_2,Y_2)$ be copies of $(X,Y)$ that are conditionally independent given $X_1-Y_1=X_2-Y_2$, and independent of $(X,Y)$. Then $X_1+Y_2=X_2+Y_1$, and so
+\[
+X+Y=(X-Y_1)-(X_2-Y)+X_1+Y_2 .
+\]
+Apply \eqref{sub} to the observations $(X,Y)$ and $(X-Y_1,\,X_2-Y,\,X_1,\,Y_2)$ of $X+Y$. Together they determine all six variables, whose joint entropy is $3(\Ent(X)+\Ent(Y))-\Ent(X-Y)$. The result is $\Ent(X+Y)\le3\Ent(X-Y)-\Ent(X)-\Ent(Y)$, which is (iv).
+\end{proof}
+
+\begin{lem}\label{hadamard}
+Let $N$ have the same law as $-N$, let $t\ge0$ and let $N^{(m)}$ be a sum of $m$ independent copies of $N$. If $N'$ is an independent copy of $N$, then
+\[
+\Ent(N+2^tN')-\Ent(N)\le2\bigl[\Ent(N^{(2^t+1)})-\Ent(N)\bigr].
+\]
+\end{lem}
+
+\begin{proof}
+Let $B=2^t$, and let $J$ be the $t$-fold Kronecker power of $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$. It is a $B\times B$ matrix with entries $\pm1$ and $J^2=B\cdot I$. Let $\mathbf U,\mathbf V,\mathbf N$ be independent vectors of $B$ independent copies of $N$. By Lemma~\ref{basic}(iii) with $J\mathbf V$ in place of $V$,
+\[
+\Ent(\mathbf U-J^2\mathbf V)+\Ent(\mathbf N)\le\Ent(\mathbf U+J\mathbf N)+\Ent(J\mathbf V+\mathbf N).
+\]
+By symmetry each coordinate of the vectors on the right has the law of $N^{(B+1)}$. So the right side is at most $2B\,\Ent(N^{(B+1)})$. The coordinates of $\mathbf U-B\mathbf V$ are independent with the law of $N-BN'$, which is the law of $N+BN'$. Divide by $B$.
+\end{proof}
+
+\section{Almost extremal laws}
+
+Fix $k,r\ge1$, and let $\Delta$ be either $\ds$ or $d$. For laws $P,Q$ and a list $\ell=((\lambda_i,P_i))_{i\le k}$ of integers $|\lambda_i|<2^r$ and laws $P_i$, all on the same group $G$, define
+\begin{gather*}
+g(P;\ell)=\Ent\Bigl(X+\sum_{i=1}^k\lambda_iX_i\Bigr)-\Ent(X)\qquad(X\sim P,\ X_i\sim P_i\text{ independent}),\\
+S=\tfrac12\sum_{i=1}^k\bigl(d[P;P_i]+d[Q;P_i]\bigr),\qquad
+F(P,Q;\ell)=\tfrac12\bigl(g(P;\ell)+g(Q;\ell)\bigr)-4S .
+\end{gather*}
+Let $C\ge0$ be the supremum of $0$ and of all quotients $F(P,Q;\ell)/\Delta[P;Q]$ with $\Delta[P;Q]>0$, over all abelian groups, laws and lists.
+
+\begin{lem}\label{finite}
+$C$ is finite, and $F(P,Q;\ell)\le C\,\Delta[P;Q]$ for all $P,Q$ and $\ell$. Moreover:
+\begin{enumerate}
+\item If each $P_i$ is $P$ or $Q$, then $\frac12(g(P;\ell)+g(Q;\ell))\le(C+6k)\Delta[P;Q]$.
+\item If $0<\eps\le1$ and $F(P,Q;\ell)\ge(C-\eps)\Delta[P;Q]$, then $S\le(3k+\eps/2)\Delta[P;Q]$.
+\item For $R\in\{P,Q\}$ let $\ell_R$ be the list $\ell$ with every $P_i$ replaced by $R$, and let $T_R=\frac12(g(P;\ell_R)+g(Q;\ell_R))$. Then $F(P,Q;\ell)\le\frac12(T_P+T_Q)-2S$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Replace the laws $P_i$ one after the other by $R$. By Lemma~\ref{dist}(iii) this shows $\frac12(g(P;\ell)+g(Q;\ell))\le T_R+2\sum_id[R;P_i]$. The mean over $R=P$ and $R=Q$ is (iii).
+
+To see that $C$ is finite, let $X\sim P$ and $Y\sim R$ be independent and let $a\ne0$ be an integer. Adding independent copies of $X$ and using Lemma~\ref{basic}(ii) and then (i),
+\[
+\Ent(X+aY)-\Ent(X)\le|a|\bigl[\Ent(X\pm Y)-\Ent(X)\bigr]+(|a|-1)\bigl[\Ent(X+X')-\Ent(X)\bigr],
+\]
+where $X'$ is a copy of $X$ and the sign is that of $a$. By Lemma~\ref{dist} the brackets are at most $4d[P;R]$ and $3d[P;P]\le6d[P;R]$. So the left side is at most $10|a|\,d[P;R]$, and by Lemma~\ref{basic}(i) $g(P;\ell_R)\le10\cdot2^rk\,d[P;R]$. The same holds for $Q$. Since $d[P;P],d[Q;Q]\le2d[P;Q]$, both $T_P$ and $T_Q$ are at most $20\cdot2^rk\,d[P;Q]$. By (iii) then $F(P,Q;\ell)\le20\cdot2^rk\,\Delta[P;Q]$. So $C$ is finite, and $F\le0$ if $\Delta[P;Q]=0$.
+
+If each $P_i$ is $P$ or $Q$, then $\frac12(d[P;P_i]+d[Q;P_i])\le\frac32d[P;Q]$, so $4S\le6k\,d[P;Q]$. This proves (i), and in particular $T_P,T_Q\le(C+6k)\Delta[P;Q]$. With (iii), $(C-\eps)\Delta[P;Q]\le(C+6k)\Delta[P;Q]-2S$, which is (ii).
+\end{proof}
+
+We say that a law $W$ is \emph{built from $P$ and $Q$} with $q$ pairs if it is the law of $\sum_{j=1}^qu_j(X_j+Y_j)$ with independent $X_j\sim P$ and $Y_j\sim Q$ and integers $u_j$, at least one of which is $1$.
+
+\begin{prop}\label{split}
+Let $W$ be built from $P$ and $Q$ with $q$ pairs, let $0<\eps\le1/(2q+2)$, and suppose that $F(P,Q;\ell)\ge(C-\eps)\Delta[P;Q]$ for some list $\ell$. Then
+\[
+C\,\Delta[W;W]\le(C+19k)\,\Delta[P;Q]+k\bigl(\Ent(W)-M(P,Q)\bigr).
+\]
+\end{prop}
+
+\begin{proof}
+Let $u_1=1$, and let $n=2q-1$. Take $n+1$ columns $c=0,\dots,n$. For $c=2j-2$ and $c=2j-1$ let the coefficient be $v_c=u_j$. In column $c$ let $X_c\sim P$, $Y_c\sim Q$ if $c$ is even, and $X_c\sim Q$, $Y_c\sim P$ if $c$ is odd. Let $X_{i,c}\sim P_i$ for all $c$. We take the variables $X_c$ independent, the variables $Y_c$ independent, and the $X_{i,c}$ independent of each other and of all $X_c,Y_c$. Let
+\[
+U=\sum_cv_cX_c,\qquad V=\sum_cv_cY_c,\qquad U_i=\sum_cv_cX_{i,c} .
+\]
+Then $U$ and $V$ have law $W$. Write $\X=(X_1,\dots,X_n)$, $\Y=(Y_1,\dots,Y_n)$ and $\X_i=(X_{i,1},\dots,X_{i,n})$ for the vectors without column $0$. Since $v_0=1$, the pair $(U,\X)$ determines and is determined by all $X_c$, and similarly for the others. Let $P_\alpha$, $Q_\beta$ and $P_{i,\gamma}$ be the conditional laws of $\X$ given $U=\alpha$, of $\Y$ given $V=\beta$ and of $\X_i$ given $U_i=\gamma$. These are laws on $G^n$.
+
+\emph{The distance of the central laws.} Choose a joint law of $(U,V)$ that attains $\Delta[W;W]$, that is, an optimal one if $\Delta=\ds$ and the product law if $\Delta=d$. Given $(U,V)=(\alpha,\beta)$ choose in the same way a joint law of $\X$ and $\Y$ with marginals $P_\alpha$ and $Q_\beta$ that attains $\Delta[P_\alpha;Q_\beta]$. This defines a joint law of all $X_c,Y_c$ in which the $X_c$ are independent and the $Y_c$ are independent. If $\Delta=d$, all of them are independent. In both cases $\Ent(X_c-Y_c)\le M(P,Q)+\Delta[P;Q]$ for each $c$. The differences $X_c-Y_c$ for all $c$ determine and are determined by $U-V$ and $\X-\Y$. Hence
+\begin{equation}\label{central}
+(n+1)\bigl(M(P,Q)+\Delta[P;Q]\bigr)\ge\Ent(U-V)+\Ent(\X-\Y\mid U,V) .
+\end{equation}
+The last term is the mean of $\Delta[P_U;Q_V]+M(P_U,Q_V)$. As $\Ent(\X\mid U)=\sum_c\Ent(X_c)-\Ent(U)$, the mean of $M(P_U,Q_V)$ is $(n+1)M(P,Q)-\Ent(W)$. So
+\begin{equation}\label{s1}
+\Ex\,\Delta[P_U;Q_V]\le(n+1)\Delta[P;Q]-\Delta[W;W].
+\end{equation}
+
+\emph{The distances to the other laws.} The variables $X_{i,c}$ are independent of the $X_c$. The same computation for the independent rows $(X_c)$ and $(X_{i,c})$, with $d$ in place of $\Delta$, gives
+\[
+\Ex\,d[P_U;P_{i,U_i}]\le\sum_cd[X_c;P_i]-d[W;U_i].
+\]
+The same holds for $V$ and $Q_V$. Put $S'=\sum_id[W;U_i]$. In each column one of $X_c,Y_c$ has law $P$ and the other law $Q$. So
+\begin{equation}\label{s2}
+\tfrac12\sum_i\Ex\bigl(d[P_U;P_{i,U_i}]+d[Q_V;P_{i,U_i}]\bigr)\le(n+1)S-S' .
+\end{equation}
+
+\emph{The target.} Let $\ell'$ be the random list $((\lambda_i,P_{i,U_i}))_i$ and let $\mathbf T=\X+\sum_i\lambda_i\X_i$. Given $U$ and all $U_i$, the vectors $\X,\X_1,\dots,\X_k$ are independent, so $\Ex\,g(P_U;\ell')=\Ent(\mathbf T\mid U,U_1,\dots,U_k)-\Ent(\X\mid U)$. By the data processing inequality and independence,
+\[
+\Ent(\mathbf T)-\Ent(\mathbf T\mid U,U_1,\dots,U_k)\le I(\X;U)+\sum_iI(\X_i;U_i).
+\]
+Here $I(\X;U)=\Ent(\X)-\Ent(\X\mid U)$, and $I(\X_i;U_i)=\Ent(U_i)-\Ent(P_i)$ because $v_0=1$. The columns of $\mathbf T$ are independent. Therefore
+\[
+\Ex\,g(P_U;\ell')\ge\Ent(\mathbf T)-\Ent(\X)-\sum_i\bigl(\Ent(U_i)-\Ent(P_i)\bigr)
+=\sum_{c=1}^ng(X_c;\ell)-\sum_i\bigl(\Ent(U_i)-\Ent(P_i)\bigr).
+\]
+Add the same inequality for $V$ and divide by $2$:
+\begin{equation}\label{s3}
+\tfrac12\Ex\bigl(g(P_U;\ell')+g(Q_V;\ell')\bigr)\ge n\bigl(F(P,Q;\ell)+4S\bigr)-\sum_i\bigl(\Ent(U_i)-\Ent(P_i)\bigr).
+\end{equation}
+
+\emph{Conclusion.} By Lemma~\ref{finite} on the group $G^n$ we have $F(P_U,Q_V;\ell')\le C\Delta[P_U;Q_V]$ for all values of the labels. Take the mean and insert \eqref{s1}, \eqref{s2} and \eqref{s3}. This gives
+\[
+C\Delta[W;W]\le(n+1)C\Delta[P;Q]-nF(P,Q;\ell)+4S-4S'+\sum_i\bigl(\Ent(U_i)-\Ent(P_i)\bigr).
+\]
+By Lemma~\ref{dist}(ii), $\Ent(U_i)\le\Ent(W)+2d[W;U_i]$ and $\Ent(P_i)\ge M(P,Q)-d[P;P_i]-d[Q;P_i]$. So the last sum is at most $k(\Ent(W)-M(P,Q))+2S'+2S$. Since $nF(P,Q;\ell)\ge n(C-\eps)\Delta[P;Q]$ and $6S\le(18k+3\eps)\Delta[P;Q]$ by Lemma~\ref{finite}(ii),
+\[
+C\Delta[W;W]\le\bigl(C+18k+(n+3)\eps\bigr)\Delta[P;Q]+k\bigl(\Ent(W)-M(P,Q)\bigr),
+\]
+and $(n+3)\eps=(2q+2)\eps\le1\le k$.
+\end{proof}
+
+The number of copies does not appear in the bound. This is due to the form of $F$. The entropy lost by conditioning $\X$ on $U$ is compensated by the term $-\Ent(X)$ in $g$, and only the $k$ inputs $\X_i$ are charged.
+
+\section{Noise at many scales}
+
+Let $c=1$ if $\Delta=\ds$ and $c=2$ if $\Delta=d$. Let $t\ge1$ be an integer, and put
+\[
+u=\lceil\log_2k\rceil,\qquad j=u+2t+1,\qquad s=\lceil r/t\rceil,\qquad \theta=\frac kC,\qquad \tau=(1+24\theta)(1+\theta)^{j+t}.
+\]
+
+\begin{prop}\label{main}
+If $C>0$, then for every integer $t\ge1$
+\begin{equation}\label{implicit}
+C\le5+\bigl(j+s(c(t+1)+1)\bigr)\tau .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Let $0<\eps<C$ be so small that $\eps\le1/(2q+2)$ for all $q\le2^{j+t+3}$, and choose $P,Q,\ell$ with $\Delta[P;Q]>0$ and $F(P,Q;\ell)\ge(C-\eps)\Delta[P;Q]$. We write $\delta=\Delta[P;Q]$ and $M=M(P,Q)$. For a law $W$ built from $P$ and $Q$ with at most $2^{j+t+3}$ pairs put $G(W)=19+(\Ent(W)-M)/\delta$. Proposition~\ref{split} says that
+\begin{equation}\label{gain}
+\Delta[W;W]\le(1+\theta G(W))\,\delta .
+\end{equation}
+
+\emph{Step 1: doubling.} Let $X,X'\sim P$ and $Y,Y'\sim Q$ be independent, and let $Z=X+Y-X'-Y'$. Let $Z_m$ be a sum of $m$ independent copies of $Z$. Its law is symmetric and is built from $P$ and $Q$ with $2m$ pairs. Put $N_i=Z_{2^i}$ and $G_i=G(N_i)$. By Lemma~\ref{basic}(i),
+\[
+\Ent(Z)\le\Ent(X-Y')+\bigl[\Ent(X-X')-\Ent(X)\bigr]+\bigl[\Ent(Y-Y')-\Ent(Y')\bigr]\le M+5d[P;Q],
+\]
+so $G_0\le24$. By symmetry $\Ent(N_{i+1})-\Ent(N_i)=d[N_i;N_i]\le\Delta[N_i;N_i]$. So \eqref{gain} gives $G_{i+1}-G_i\le1+\theta G_i$ for $i\le j+t$, and then $1+\theta G_{i+1}\le(1+\theta)(1+\theta G_i)$. By induction
+\begin{equation}\label{step}
+G_{i+1}-G_i\le1+\theta G_i\le(1+24\theta)(1+\theta)^i .
+\end{equation}
+For $i\le j+t$ this is at most $\tau$. In particular $\Ent(N_j)-M\le(5+j\tau)\delta$.
+
+\emph{Step 2: scaling.} Let $N,N'$ be independent with the law of $N_j$. We claim that
+\begin{equation}\label{scale}
+\Ent(N+2^tN')-\Ent(N)\le c(t+1)\tau\delta .
+\end{equation}
+Let first $\Delta=\ds$. For $0\le i\le t$ let $W_i$ be the law of $N+2^iN'$ and $w_i=G(W_i)$. This law is built from $P$ and $Q$ with $2^{j+2}$ pairs. Let $N''$ be a further copy of $N$. The variables $N+2^iN'$ and $N''-2^iN'$ both have law $W_i$, by symmetry, and their difference is $N-N''+2^{i+1}N'$. Its entropy is at least $\Ent(W_{i+1})$. The definition of $\ds$ and \eqref{gain} give
+\[
+\Ent(W_{i+1})\le\Ent(W_i)+\ds[W_i;W_i],\qquad\text{so}\qquad w_{i+1}-w_i\le1+\theta w_i .
+\]
+Since $W_0$ is the law of $N_{j+1}$, we have $1+\theta w_0\le(1+24\theta)(1+\theta)^{j+1}$ by \eqref{step}. As before $1+\theta w_i\le(1+24\theta)(1+\theta)^{i+j+1}\le\tau$ for $i\le t-1$. Thus $w_t-w_0\le t\tau$, and $w_0-G_j=G_{j+1}-G_j\le\tau$.
+
+Now let $\Delta=d$. Let $D$ be the entropy gained by adding an independent copy of $N_j$ to $N_{j+t}$. Lemma~\ref{hadamard} bounds the left side of \eqref{scale} by twice $\sum_{i=j}^{j+t-1}(\Ent(N_{i+1})-\Ent(N_i))+D$. By Lemma~\ref{basic}(i) $D\le\Ent(N_{j+1})-\Ent(N_j)$. So by \eqref{step} the sum is at most $(t+1)\tau\delta$.
+
+\emph{Step 3: digits.} Let $N$ have the law of $N_j$, let $e_1,\dots,e_k$ be integers with $|e_i|<2^t$, and let $R_1,\dots,R_k$ be variables with law $P$ or $Q$, all independent. We claim that
+\begin{equation}\label{digit}
+\Ent\Bigl(N+\sum_ie_iR_i\Bigr)-\Ent(N)\le\tau\delta .
+\end{equation}
+By Lemma~\ref{basic}(i) the left side is at most $\sum_i(\Ent(N+e_iR_i)-\Ent(N))$. Let $m=2^{j-t}=2^{u+t+1}$. Then $N$ is a sum of $2^t$ independent copies of $Z_m$, and $e_i$ is a sum of $2^t$ numbers in $\{-1,0,1\}$. By Lemma~\ref{basic}(ii),
+\[
+\Ent(N+e_iR_i)-\Ent(N)\le2^t\max_{\pm}\bigl[\Ent(Z_m\pm R_i)-\Ent(Z_m)\bigr]\le2^t\bigl[\Ent(Z_{m+1})-\Ent(Z_m)\bigr],
+\]
+because $Z=X+Y-X'-Y'$ is the sum of an independent variable and one with the law of $\pm R_i$. The increments $\Ent(Z_{n+1})-\Ent(Z_n)$ do not increase with $n$, by Lemma~\ref{basic}(i). So the last one is at most $\frac2m(\Ent(Z_m)-\Ent(Z_{m/2}))\le\frac2m\tau\delta$ by \eqref{step}. The left side of \eqref{digit} is at most $k2^t\cdot2\cdot2^{-u-t-1}\tau\delta\le\tau\delta$.
+
+\emph{Step 4: all digits together.} Let $R_i$ be as in Step 3 and let $\lambda_i$ be integers with $|\lambda_i|<2^{ts}$. We show by induction on $s\ge0$ that
+\begin{equation}\label{all}
+\Ent\Bigl(N+\sum_i\lambda_iR_i\Bigr)\le\Ent(N)+s\bigl(c(t+1)+1\bigr)\tau\delta .
+\end{equation}
+For $s=0$ all $\lambda_i$ are $0$. Let $s\ge1$. Write $\lambda_i=e_i+2^t\lambda_i'$ with $|e_i|<2^t$ and $|\lambda_i'|<2^{t(s-1)}$, rounding towards zero. Let $N'$ be a copy of $N$ independent of everything. Lemma~\ref{basic}(iii) with $U=N+\sum e_iR_i$, $V=-\sum\lambda_i'R_i$, multiplication by $2^t$ as $J$ and $N'$ in place of $N$ shows
+\[
+\Ent\Bigl(N+\sum_i\lambda_iR_i\Bigr)+\Ent(N)\le\Ent\Bigl(N+2^tN'+\sum_ie_iR_i\Bigr)+\Ent\Bigl(N'-\sum_i\lambda_i'R_i\Bigr).
+\]
+Here it does not matter that the same $R_i$ occur in $U$ and $V$. By symmetry of $N'$ the last term is $\Ent(N'+\sum\lambda_i'R_i)$, to which the induction hypothesis applies. By Lemma~\ref{basic}(i), \eqref{scale} and \eqref{digit} the first term on the right is at most $\Ent(N)+c(t+1)\tau\delta+\tau\delta$. This proves \eqref{all}.
+
+\emph{Step 5: conclusion.} Let $\lambda_i$ be the coefficients of $\ell$ and let all $R_i$ have the same law $R\in\{P,Q\}$. Then $|\lambda_i|<2^r\le2^{ts}$. The variable $N$ is the sum of an independent variable and one of law $P$, and the same is true for $Q$. Therefore, with $T_R$ from Lemma~\ref{finite}(iii), Step~1 and \eqref{all} give
+\[
+T_R\le\Ent\Bigl(N+\sum_i\lambda_iR_i\Bigr)-M\le\bigl(5+j\tau+s(c(t+1)+1)\tau\bigr)\delta .
+\]
+By Lemma~\ref{finite}(iii), $(C-\eps)\delta\le\frac12(T_P+T_Q)$. Divide by $\delta$ and let $\eps\to0$.
+\end{proof}
+
+\section{Proof of the theorems}
+
+\begin{proof}[Proof of Theorem~\ref{entropy}]
+Let $T=\sum\lambda_iX_i$, where each $X_i$ has law $P$ or $Q$, and let $\ell$ be the corresponding list. If $X\sim P$ is independent of $T$, then $\Ent(T)\le\Ent(X+T)=\Ent(P)+g(P;\ell)$, and the same holds for $Q$. The mean of the two inequalities and Lemma~\ref{finite}(i) give
+\begin{equation}\label{tolaw}
+\Ent(T)\le M(P,Q)+(C+6k)\,\Delta[P;Q].
+\end{equation}
+It remains to bound $C$, which we may assume to be positive.
+
+\emph{Proof of \eqref{e1} and \eqref{e2}.} We show $C\le cr+13\sqrt{kr}+(69+3u)k$. Let $A=j+s(c(t+1)+1)$ and $\kappa=j+t+24$, so that $\log\tau\le\kappa\theta=\kappa k/C$. If $C\le\kappa k$ or $C\le A$, then clearly $C\le5+A+2\kappa k$. Otherwise $\tau\le e^{\kappa\theta}\le1+2\kappa\theta$, since $\kappa\theta\le1$, and \eqref{implicit} gives $C\le5+A+2\kappa kA/C\le5+A+2\kappa k$ again. Now $s\le r/t+1$, $j=u+2t+1$ and $c\le2$, so
+\[
+C\le cr+(c+1)\frac rt+ct+(c+1)+5+(u+2t+1)+2k(u+3t+25).
+\]
+Take $t=\lfloor\sqrt{r/k}\rfloor+1$. Then $r/t\le\sqrt{kr}$ and $t\le kt\le\sqrt{kr}+k$. The terms with $t$ add up to at most $3\sqrt{kr}+10kt\le13\sqrt{kr}+10k$, those with $u$ to at most $3ku$, and the constants to at most $9+50k\le59k$.
+
+\emph{Proof of \eqref{e3}.} Let $c=1$ and $t=1$, so $s=r$ and $j=u+3$. If $C\le30k+ku/x$, then \eqref{e3} follows from \eqref{tolaw}. Otherwise $\theta\le1/30$ and $\theta u\le x$, so $\tau\le(1+\frac{24}{30})(1+\frac1{30})^4e^{\theta u}\le2.1e^x$, and \eqref{implicit} gives
+\[
+C\le5+2.1(u+3+3r)e^x\le(3u+18r)e^x,
+\]
+because $r\ge1$. In both cases $C\le30k+ku/x+(3u+18r)e^x$.
+\end{proof}
+
+\begin{prop}\label{sets}
+Let $A,B$ be finite nonempty subsets of an abelian group, $N=\sqrt{|A||B|}$ and $K=|A-B|/N$. Let $\lambda_1,\dots,\lambda_k$ be integers with $|\lambda_i|<2^r$, where $k,r\ge1$, and let each $A_i$ be $A$ or $B$. Let $E$ be the coefficient of $\ds[P;Q]$ in \eqref{e1} or in \eqref{e3}. Then
+\[
+|\lambda_1\cdot A_1+\dots+\lambda_k\cdot A_k|\le N K^{E+2k}.
+\]
+If $|A|=|B|$, or if $k=2$, $A_1=A$ and $A_2=B$, then $2k$ can be replaced by $k$.
+\end{prop}
+
+\begin{proof}
+Let $B_i=B$ if $A_i=A$, and $B_i=A$ if $A_i=B$. For each $z\in\Sigma=\sum\lambda_i\cdot A_i$ fix elements $x_i(z)\in A_i$ with $\sum\lambda_ix_i(z)=z$. Let $z$ be uniform on $\Sigma$ and $Y_i$ uniform on $B_i$, all independent, and $T=\sum\lambda_iY_i$. Since $\sum\lambda_i(x_i(z)-Y_i)+T=z$, the variables $x_i(z)-Y_i$ for $i\le k$ and $T$ determine $z$ and hence all $Y_i$. The variable $x_i(z)-Y_i$ has at most $|A-B|$ values. So
+\begin{equation}\label{count}
+\log|\Sigma|+\sum_i\log|B_i|\le k\log|A-B|+\Ent(T).
+\end{equation}
+Let $P$ and $Q$ be the uniform laws on $A$ and $B$. Then $M(P,Q)=\log N$ and $\ds[P;Q]\le\log|A-B|-\log N=\log K$. Therefore
+\[
+\log|\Sigma|\le\log N+(E+k)\log K+\sum_i\bigl(\log N-\log|B_i|\bigr).
+\]
+Since $|A_i|\le|A-B|$, each term of the sum is $\log(|A_i|/N)\le\log K$. In the two special cases the sum is $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{two}, \ref{many} and~\ref{near}]
+Apply Proposition~\ref{sets} to $A$ and $-B$, with $-\lambda_i$ in place of $\lambda_i$ for the terms with $B$. This replaces $|A-B|$ by $|A+B|$. In Theorem~\ref{two} let $r=\lfloor\log_2H\rfloor+1\le L+1$ and $k=2$, $u=1$. By \eqref{e1} the exponent is at most
+\[
+r+13\sqrt{2r}+2\cdot78+2\le L+1+18.4(\sqrt L+1)+158<L+473\sqrt L+952 .
+\]
+For $A=B$, \eqref{e1} gives $E=r+13\sqrt{kr}+(76+3u)k$ in Theorem~\ref{many}, and \eqref{e3} gives $E=37k+ku/x+(3u+18r)e^x$ in Theorem~\ref{near}, where $u\le j$. As $K\ge1$, these are better than the stated bounds.
+\end{proof}
+
+The larger constants in Theorems~\ref{two} to~\ref{near} are those of the Lean version. The proof shows that $|A+B|$ and $|A+A|$ may be replaced by $|A-B|$ and $|A-A|$.
+
+\section{The independent normalization}
+
+\begin{prop}\label{lower}
+Let $a,b$ be coprime integers with $\max(|a|,|b|)=H\ge2^{16}$, and let $D\ge0$ be such that $\Ent(aX+bX')\le\Ent(X)+D\,\bigl(\Ent(X+X')-\Ent(X)\bigr)$ for all independent integer variables $X,X'$ with the same law. Then $D\ge2L-10\sqrt L-2$, where $L=\log_2H$. The same is true with $X-X'$ in place of $X+X'$ on the right.
+\end{prop}
+
+\begin{proof}
+Let $n=\lfloor\sqrt L\rfloor\ge4$ and $m=\lfloor H/4^n\rfloor$, so that $m\ge1$ and $\log_2m\ge L-2n-1$. Let $S_0$ be uniform on $\{0,\dots,m-1\}$ and let $S_{i+1}$ be the sum of two independent copies of $S_i$. For $i<2n$ the variable $S_i$ takes values in $\{0,\dots,H-1\}$. As we saw before \eqref{interval}, $(x,y)\mapsto ax+by$ is injective on pairs of such numbers. So the assumption with $X=S_i$ says $\Ent(S_i)\le D(\Ent(S_{i+1})-\Ent(S_i))$. The law of $S_i$ is symmetric about its mean, so it does not matter whether we take the sum or the difference on the right. Since $\Ent(S_i)\ge\Ent(S_0)=\log m$, summing over $i<2n$ gives
+\[
+2n\log m\le D\bigl(\Ent(S_{2n})-\log m\bigr).
+\]
+The variance of $S_{2n}$ is $4^n(m^2-1)/12$. An integer variable of variance $v$ has entropy at most $\frac12\log(2\pi e(v+\frac1{12}))$ \cite{CT}: add an independent uniform variable on $[0,1)$ and compare with a Gaussian variable of the same variance. So $\Ent(S_{2n})\le\log m+n\log2+\frac12\log\frac{2\pi e}{12}\le\log m+n\log2+0.18$. Therefore
+\[
+D\ge\frac{2n\log_2m}{n+0.26}\ge2\Bigl(1-\frac{0.26}n\Bigr)(L-2n-1)\ge2L-4n-2-\frac{0.52L}n .
+\]
+Finally $n\le\sqrt L$, and $L/n\le\frac43\sqrt L$ because $n>\sqrt L-1\ge\frac34\sqrt L$.
+\end{proof}
+
+\section{What is proved in Lean}\label{lean}
+
+The Lean~4 files that accompany this paper use Mathlib. Entropies are defined for laws of finite support on arbitrary types, and groups are arbitrary additive abelian groups in the lowest universe, which is no restriction for statements about finite sets. The following statements are proved there.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=4pt]
+\item Theorems~\ref{two}, \ref{many} and~\ref{near} as stated, except for the last sentence of Theorem~\ref{near}, which is a choice of parameters. The names are \texttt{cardinality}, \texttt{Anchor.cardinality} and \texttt{Many.cardinality} in the namespace \texttt{Projections.Dilate}.
+\item The lower bound that follows from \eqref{interval} for all coprime $a,b$ with $\max(|a|,|b|)=H\ge2$ (\texttt{cardinality\_lower}), and Proposition~\ref{lower} for $X+X'$ (\texttt{independent\_lower}).
+\item Theorem~\ref{entropy} for $P=Q$, with $\Ent(X+X')$ in place of $\Ent(X-X')$ in $d$ and $\ds$, and with $E_0$ replaced by $400\sqrt{kr}+(500+4u)k$ (\texttt{Anchor.maximal} and \texttt{Anchor.independent}). For $k=2$ also \eqref{e1} for any two laws and any joint law, with the exponent of Theorem~\ref{two} and the same change in $\ds$ (\texttt{maximal\_output}).
+\end{itemize}
+
+The formal proofs are older than the ones above and longer. They treat Theorem~\ref{two} and Theorem~\ref{near} by separate extremal arguments, and the one for Theorem~\ref{many} uses the results on powers of two that we state next. Not formalized are the other cases of Theorem~\ref{entropy} and its constants, Proposition~\ref{sets} beyond the cases in Theorems~\ref{two} to~\ref{near}, the example with a basis of $\Z^n$, and the arguments of this paper as they are written.
+
+Two results are, for now, \emph{proved in Lean only}. We state them without a written proof. In both of them $d_+[P;Q]=\Ent(X+Y)-M(P,Q)$ for independent $X\sim P$ and $Y\sim Q$.
+
+\begin{prop}[proved in Lean only]\label{leanonly}
+\begin{enumerate}
+\item Let $A,B$ be finite nonempty subsets of an abelian group, $N=\sqrt{|A||B|}$, $K=|A+B|/N$ and $t\ge0$ an integer. Then $|A-2^t\cdot B|\le NK^{t+41}$ and $|A+2^t\cdot B|\le NK^{t+44}$. For independent $X\sim P$ and $Y\sim Q$ we have $\Ent(X-2^tY)\le M(P,Q)+(2t+188)\,d_+[P;Q]$.
+\item Let $H\ge2^{1024}$, $L=\log_2H$ and $|a|,|b|\le H$. If $X\sim P$ and $Y\sim Q$ have any joint law, then $\Ent(aX+bY)\le M(P,Q)+(2L+91\log_2L+192)\,d_+[P;Q]$.
+\end{enumerate}
+\end{prop}
+
+So for powers of two the error is bounded, and in the independent normalization for two dilates it is logarithmic in $L$. The names are \texttt{dyadic\_card\_minus}, \texttt{dyadic\_card\_plus}, \texttt{dyadic\_independent\_minus} and \texttt{independent\_output}. We do not know whether the error $O(\sqrt L)$ in Theorem~\ref{two} can be replaced by a bounded one.
+
+The 137 modules were compiled from scratch for this release, and the compiled proofs were replayed in Lean's kernel. The proofs use only the three standard axioms of Lean. Apart from this, a short program tests the inequalities of Sections~2 and~3 for random laws on small cyclic groups, the passage from \eqref{implicit} to the constants of Theorem~\ref{entropy}, and the examples. No proof depends on it. Everything is at \url{https://github.com/macklpgr/sums-of-dilates}.
+
+\section*{Contributions and use of AI}
+
+The mathematics and the text were produced by AI systems run by Mack Grenfell on 28 December 2026. GPT-6.3 Astra, in Codex, found the extremal argument, the bounds and the lower examples, and wrote the Lean proofs. Claude Opus 5.6 re-read this work, found the common proof of the three theorems that is given here, wrote the paper and the test program, and rebuilt the Lean files. A part of the Lean library for entropies is adapted from the C3bRecord project, under the MIT licence. No person has checked the proofs, and the paper has not been peer reviewed.
+
+\begin{thebibliography}{99}\small
+\bibitem{Bukh} B.~Bukh, \emph{Sums of dilates}, Combin. Probab. Comput. \textbf{17} (2008), 627--639. \arxiv{0711.1610}.
+\bibitem{BZ} A.~Bush and Y.~Zhao, \emph{New upper bound for sums of dilates}, Electron. J. Combin. \textbf{24} (2017), no.~3, Paper~3.37. \arxiv{1607.04888}.
+\bibitem{CT} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of information theory}, 2nd ed., Wiley, 2006.
+\bibitem{CPS} J.~Cutler, L.~Pebody and A.~Sarkar, \emph{Sums, differences and dilates}, preprint, 2024. \arxiv{2402.18297}.
+\bibitem{GGMT} W.~T.~Gowers, B.~Green, F.~Manners and T.~Tao, \emph{Marton's conjecture in abelian groups with bounded torsion}, preprint, 2024. \arxiv{2404.02244}.
+\bibitem{GMT} B.~Green, F.~Manners and T.~Tao, \emph{Sumsets and entropy revisited}, preprint, 2023. \arxiv{2306.13403}.
+\bibitem{HP} B.~Hanson and G.~Petridis, \emph{A question of Bukh on sums of dilates}, Discrete Anal. (2021), Paper No.~13. \arxiv{2006.08394}.
+\bibitem{MK} M.~Madiman and I.~Kontoyiannis, \emph{Entropy bounds on abelian groups and the Ruzsa divergence}, preprint, 2015. \arxiv{1508.04089}.
+\bibitem{MW} A.~V.~Makkuva and Y.~Wu, \emph{Equivalence of additive-combinatorial linear inequalities for Shannon entropy and differential entropy}, preprint, 2016. \arxiv{1601.07498}.
+\bibitem{Tao} T.~Tao, \emph{Sumset and inverse sumset theory for Shannon entropy}, Combin. Probab. Comput. \textbf{19} (2010), 603--639. \arxiv{0906.4387}.
+\end{thebibliography}
+\end{document}

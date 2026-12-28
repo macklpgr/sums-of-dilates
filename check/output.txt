@@ -1,0 +1,15 @@
+diminishing gain             smallest slack 0.000000
+relay                        smallest slack 0.000000
+shared coefficient           smallest slack 0.000000
+triangle                     smallest slack 0.000000
+sum and difference           smallest slack 0.000000
+H(Z) <= M + 5d               smallest slack 0.000000
+Hadamard                     smallest slack 0.000000
+conditional distance         smallest slack 0.000000
+conditional target           smallest slack 0.000000
+coupled rows                 smallest slack 0.050971
+Theorem 5, sharp             smallest slack 52.621029
+Theorem 5, near-linear       smallest slack 28.256809
+two sets                     smallest slack 0.000000
+entropy of S_2n              smallest slack 0.007007
+all tests passed
