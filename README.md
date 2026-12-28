@@ -17,7 +17,7 @@ What was known, and what is still open:
 - Boris Bukh ([arXiv:0711.1610](https://arxiv.org/abs/0711.1610)) proved the exponent 7 + 12 Σ log₂(1 + |λᵢ|). Albert Bush and Yi Zhao ([arXiv:1607.04888](https://arxiv.org/abs/1607.04888)) proved 7rk / ln(r + k) when r and k are large and not too far apart.
 - Bukh asked whether the exponent is O(k) when r = k. **This question is still open.** The third bound misses it by a factor log k / log log k.
 
-The paper: [PDF](paper/main.pdf), [source](paper/main.tex).
+The paper: [PDF](paper/main.pdf), [source](paper/main.tex), [Hexagon 2612.10376](https://hexagonmath.org/2612.10376), [interactive page](https://onlytheorems.com/paper/sums-of-dilates).
 
 ## Lean
 
