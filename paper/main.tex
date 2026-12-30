@@ -46,12 +46,12 @@ linkcolor=coal,citecolor=coal,urlcolor=coal}
 {\fontsize{22}{27}\selectfont Sharp leading exponents for sums of dilates\par}
 \vspace{4mm}
 Mack Grenfell\\[1mm]
-28 December 2026
+28 December 2026, revised 29 December 2026
 \end{center}
 \vspace{2mm}
 
 \begin{abstract}\noindent
-For a finite set $A$ in an abelian group and an integer $\lambda$ let $\lambda\cdot A=\{\lambda a:a\in A\}$, and let $K=|A+A|/|A|$. We prove that
+For a finite nonempty set $A$ in an abelian group and an integer $\lambda$ let $\lambda\cdot A=\{\lambda a:a\in A\}$, and let $K=|A+A|/|A|$. We prove that
 \[
 |a\cdot A+b\cdot A|\le K^{\,\log_2H+O(\sqrt{\log H})}|A|
 \]
@@ -59,7 +59,7 @@ for all integers $a,b$ with $|a|,|b|\le H$, $H\ge2$. Intervals show that the coe
 \[
 |\lambda_1\cdot A+\dots+\lambda_k\cdot A|\le K^{\,r+O(\sqrt{kr}+k\log 2k)}|A| ,
 \]
-again with a sharp leading term when $k\log 2k=o(r)$, and, for $r$ comparable to $k\ge3$, the exponent $O(k\log k/\log\log k)$. This comes close to a question of Bukh from 2008, who asked for $O(k)$. His question remains open. There are analogous results for two different sets and for Shannon entropy. All of them follow from one extremal argument with entropy. The bounds for sets are also proved in Lean, with explicit constants.
+again with a sharp leading term when $k\log 2k=o(r)$, and, for $r$ comparable to $k\ge3$, the exponent $(1/\log 2+o(1))k\log k/\log\log k$, uniformly in $K$. This comes close to a question of Bukh from 2008, who asked for $O(k)$. His question remains open. There are analogous results for two different sets and for Shannon entropy. All of them follow from one extremal argument with entropy. Lean verifies Theorems~\ref{two}--\ref{entropy}, including their constants.
 \end{abstract}
 
 \section{Introduction}
@@ -92,10 +92,19 @@ In the situation of Theorem~\ref{many} let $j\ge0$ be an integer with $k\le2^j$ 
 \[
 E=41k+\frac{3kj}x+(6j+42r)\,e^x .
 \]
-In particular, if $k\ge3$ and $r\le k$, then $|\lambda_1\cdot A+\dots+\lambda_k\cdot A|\le K^{O(k\log k/\log\log 3k)}|A|$ with an absolute implied constant.
+With $u=\lceil\log_2 k\rceil$ one can take the smaller exponent
+\[
+E=37k+\frac{ku}x+(3u+18r)e^x .
+\]
+For $k\ge3$ and $|\lambda_i|\le2^k$ the exponent is $O(k\log k/\log\log(3k))$ with an absolute implied constant. More precisely, for every fixed $D>0$ and $1\le r\le Dk+1$ we can take
+\[
+E=\left(\frac1{\log 2}+o(1)\right)\frac{k\log k}{\log\log k}
+\qquad(k\to\infty)
+\]
+uniformly in $G,A,K$ and the coefficients $|\lambda_i|<2^r$.
 \end{thm}
 
-For the last statement take $j=\lceil\log_2k\rceil$ and $x=\frac12\log(1+j)$. Theorem~\ref{many} already gives $O(k\log k)$ in this range, so all that Theorem~\ref{near} adds is the factor $\log\log 3k$. The Bush--Zhao bound is $O(k^2/\log k)$ for $r=k$.
+The smaller exponent already appears in the proof on page~9 of the first version. We make the parameter choice explicit below. We do not know the best order in this range. The Bush--Zhao bound is $O(k^2/\log k)$ for $r=k$.
 
 \medskip\noindent\textbf{Lower bounds.} Let $a,b$ be coprime integers with $\max(|a|,|b|)=H\ge2$ and let $A=\{0,1,\dots,H-1\}$. If $ax+by=ax'+by'$ with $x,x',y,y'\in A$, then $(x-x',y-y')$ is a multiple of $(b,-a)$, so it is zero. Hence $|a\cdot A+b\cdot A|=H^2$, while $|A+A|=2H-1$, and
 \begin{equation}\label{interval}
@@ -132,7 +141,7 @@ for independent $X,Y$ and nonzero integers $p,q$. A version for general groups i
 
 \medskip\noindent\textbf{The idea.} Fix $k$ and $r$ and look at laws $P,Q$ for which the ratio of the left-hand side to $\ds[P;Q]$, suitably centred, is almost as large as possible. Take many independent copies, and condition on one linear combination $W$ of them. The conditional laws cannot have a larger ratio. It follows that $\ds[W;W]$ is hardly larger than $\ds[P;Q]$. So the entropy of a sum of $2^j$ copies grows by only about $\ds[P;Q]$ with every doubling. We then write the coefficients to base $2^t$ and hide all digits in the noise given by such sums. The point that makes the leading constant sharp for many dilates is to choose a target in which all but one of the inputs are charged separately. Then the loss in the conditioning does not depend on the number of copies.
 
-\medskip\noindent\textbf{What Lean covers.} Theorems~\ref{two} and~\ref{many} and the first statement of Theorem~\ref{near} have been proved in Lean~4 exactly as stated, and so have the lower bound from \eqref{interval} and several entropy versions. Section~\ref{lean} gives the details. The proofs written below are complete and do not use Lean. They are shorter than the formal ones and give smaller constants, but in this form they have not been formalized.
+\medskip\noindent\textbf{What Lean covers.} Lean~4 verifies Theorems~\ref{two}--\ref{entropy}, including the constants, both signed endpoints and the uniform limit. The written proofs are independent of Lean. Section~\ref{lean} explains where the arguments differ.
 
 \section{Entropy inequalities}
 
@@ -406,10 +415,17 @@ Apply Proposition~\ref{sets} to $A$ and $-B$, with $-\lambda_i$ in place of $\la
 \[
 r+13\sqrt{2r}+2\cdot78+2\le L+1+18.4(\sqrt L+1)+158<L+473\sqrt L+952 .
 \]
-For $A=B$, \eqref{e1} gives $E=r+13\sqrt{kr}+(76+3u)k$ in Theorem~\ref{many}, and \eqref{e3} gives $E=37k+ku/x+(3u+18r)e^x$ in Theorem~\ref{near}, where $u\le j$. As $K\ge1$, these are better than the stated bounds.
+For $A=B$, \eqref{e1} gives $E=r+13\sqrt{kr}+(76+3u)k$ in Theorem~\ref{many}, and \eqref{e3} gives $E=37k+ku/x+(3u+18r)e^x$ in Theorem~\ref{near}, where $u\le j$. Since $K\ge1$, these imply the original, larger bounds as well.
+
+For large $k$ take $x=\log u-2\log\log u$. Then $x\sim\log u\sim\log\log k$, so $x>0$ eventually and $ku/x\sim k\log k/((\log 2)\log\log k)$. For $1\le r\le Dk+1$,
+\[
+ (3u+18r)e^x=(3u+18r)\frac{u}{(\log u)^2}
+ =O_D\!\left(\frac{k\log k}{(\log\log k)^2}\right).
+\]
+This proves the asymptotic bound. Taking $r=k+1$ includes both $-2^k$ and $2^k$. Since $\log\log(3k)\sim\log\log k$, the claim for all $k\ge3$ follows by using $x=1$ for the finitely many remaining $k$ and increasing the absolute constant. No step divides by $\log K$.
 \end{proof}
 
-The larger constants in Theorems~\ref{two} to~\ref{near} are those of the Lean version. The proof shows that $|A+B|$ and $|A+A|$ may be replaced by $|A-B|$ and $|A-A|$.
+The proof also allows $|A-B|$ and $|A-A|$ in place of $|A+B|$ and $|A+A|$, respectively.
 
 \section{The independent normalization}
 
@@ -429,16 +445,18 @@ D\ge\frac{2n\log_2m}{n+0.26}\ge2\Bigl(1-\frac{0.26}n\Bigr)(L-2n-1)\ge2L-4n-2-\fr
 Finally $n\le\sqrt L$, and $L/n\le\frac43\sqrt L$ because $n>\sqrt L-1\ge\frac34\sqrt L$.
 \end{proof}
 
+\clearpage
 \section{What is proved in Lean}\label{lean}
 
 The Lean~4 files that accompany this paper use Mathlib. Entropies are defined for laws of finite support on arbitrary types, and groups are arbitrary additive abelian groups in the lowest universe, which is no restriction for statements about finite sets. The following statements are proved there.
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=4pt]
-\item Theorems~\ref{two}, \ref{many} and~\ref{near} as stated, except for the last sentence of Theorem~\ref{near}, which is a choice of parameters. The names are \texttt{cardinality}, \texttt{Anchor.cardinality} and \texttt{Many.cardinality} in the namespace \texttt{Projections.Dilate}.
+\item Theorems~\ref{two} and~\ref{many} (\texttt{cardinality} and \texttt{Anchor.cardinality} in the namespace \texttt{Projections.Dilate}). The smaller exponent $r+13\sqrt{kr}+(76+3u)k$ in the proof of Theorem~\ref{many} is \texttt{Many.cardinality\_radix}.
+\item Both finite bounds in Theorem~\ref{near} (\texttt{Many.cardinality} and \texttt{Many.cardinality\_sharp}). The statement for all $k\ge3$ is \texttt{Many.cardinality\_near\_linear}. For the asymptotic estimate, \texttt{Many.cardinality\_uniform} puts the threshold for $k$ before the choices of group, set and list. The case $|\lambda_i|\le2^k$ is \texttt{Many.cardinality\_endpoint}.
 \item The lower bound that follows from \eqref{interval} for all coprime $a,b$ with $\max(|a|,|b|)=H\ge2$ (\texttt{cardinality\_lower}), and Proposition~\ref{lower} for $X+X'$ (\texttt{independent\_lower}).
-\item Theorem~\ref{entropy} for $P=Q$, with $\Ent(X+X')$ in place of $\Ent(X-X')$ in $d$ and $\ds$, and with $E_0$ replaced by $400\sqrt{kr}+(500+4u)k$ (\texttt{Anchor.maximal} and \texttt{Anchor.independent}). For $k=2$ also \eqref{e1} for any two laws and any joint law, with the exponent of Theorem~\ref{two} and the same change in $\ds$ (\texttt{maximal\_output}).
+\item All three bounds of Theorem~\ref{entropy} with their stated constants (\texttt{Anchor.two\_laws}). The formal library uses $X+Y$. Reflecting $Q$ and reversing the signs of its coefficients preserves the target and gives exactly the distances for $X-Y$ (\texttt{Anchor.D\_difference}). The maximal charge takes the supremum over couplings. The independent charge uses the product law.
 \end{itemize}
 
-The formal proofs are older than the ones above and longer. They treat Theorem~\ref{two} and Theorem~\ref{near} by separate extremal arguments, and the one for Theorem~\ref{many} uses the results on powers of two that we state next. Not formalized are the other cases of Theorem~\ref{entropy} and its constants, Proposition~\ref{sets} beyond the cases in Theorems~\ref{two} to~\ref{near}, the example with a basis of $\Z^n$, and the arguments of this paper as they are written.
+The formal argument uses a penalty of $6S$ with the sum convention in place of $4S$ in Section~3. Its analogue of \eqref{implicit} has $6$ in place of $5$, $41$ in place of $24$, and $c(t+1)+2$ in place of $c(t+1)+1$. It recovers the stated constants by bounding the geometric factor by $e^y$ with $y=(41+j+t)k/C$ for its own extremal value $C>0$, then using $1-y\le e^{-y}$ for \eqref{e1} and \eqref{e2}. The extension to dependent inputs after Theorem~\ref{entropy}, Proposition~\ref{sets} in full generality and the basis example remain written arguments.
 
 Two results are, for now, \emph{proved in Lean only}. We state them without a written proof. In both of them $d_+[P;Q]=\Ent(X+Y)-M(P,Q)$ for independent $X\sim P$ and $Y\sim Q$.
 
@@ -451,13 +469,13 @@ Two results are, for now, \emph{proved in Lean only}. We state them without a wr
 
 So for powers of two the error is bounded, and in the independent normalization for two dilates it is logarithmic in $L$. The names are \texttt{dyadic\_card\_minus}, \texttt{dyadic\_card\_plus}, \texttt{dyadic\_independent\_minus} and \texttt{independent\_output}. We do not know whether the error $O(\sqrt L)$ in Theorem~\ref{two} can be replaced by a bounded one.
 
-The 137 modules were compiled from scratch for this release, and the compiled proofs were replayed in Lean's kernel. The proofs use only the three standard axioms of Lean. Apart from this, a short program tests the inequalities of Sections~2 and~3 for random laws on small cyclic groups, the passage from \eqref{implicit} to the constants of Theorem~\ref{entropy}, and the examples. No proof depends on it. Everything is at \url{https://github.com/macklpgr/sums-of-dilates}.
+The 145 proof modules were compiled from scratch for this release, and the compiled proofs were replayed in Lean's kernel. The proofs use only the three standard axioms of Lean. Apart from this, a short program tests the inequalities of Sections~2 and~3 for random laws on small cyclic groups, the passage from \eqref{implicit} to the constants of Theorem~\ref{entropy}, and the examples. No proof depends on it. The \href{https://github.com/macklpgr/sums-of-dilates}{repository on GitHub} includes the audit and the tests.
 
 \section*{Contributions and use of AI}
 
-The mathematics and the text were produced by AI systems run by Mack Grenfell on 28 December 2026. GPT-6.3 Astra, in Codex, found the extremal argument, the bounds and the lower examples, and wrote the Lean proofs. Claude Opus 5.6 re-read this work, found the common proof of the three theorems that is given here, wrote the paper and the test program, and rebuilt the Lean files. A part of the Lean library for entropies is adapted from the C3bRecord project, under the MIT licence. No person has checked the proofs, and the paper has not been peer reviewed.
+The original mathematics and text were produced by AI systems run by Mack Grenfell on 28 December 2026. GPT-6.3 Astra, in Codex, found the extremal argument, the bounds and the lower examples, and wrote the Lean proofs. Claude Opus 5.6 re-read this work, found the common proof of the three theorems that is given here, wrote the paper and the test program, and rebuilt the Lean files. For this revision Codex extended the formal proofs, checked the parameter choice and revised the paper and tests. Separate Codex sessions checked parts of the argument. A part of the Lean library for entropies is adapted from the C3bRecord project, under the MIT licence. No person has checked the proofs, and the paper has not been peer reviewed.
 
-\begin{thebibliography}{99}\small
+\begin{thebibliography}{99}\small\raggedright
 \bibitem{Bukh} B.~Bukh, \emph{Sums of dilates}, Combin. Probab. Comput. \textbf{17} (2008), 627--639. \arxiv{0711.1610}.
 \bibitem{BZ} A.~Bush and Y.~Zhao, \emph{New upper bound for sums of dilates}, Electron. J. Combin. \textbf{24} (2017), no.~3, Paper~3.37. \arxiv{1607.04888}.
 \bibitem{CT} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of information theory}, 2nd ed., Wiley, 2006.

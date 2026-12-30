@@ -8,8 +8,9 @@ Hadamard                     smallest slack 0.000000
 conditional distance         smallest slack 0.000000
 conditional target           smallest slack 0.000000
 coupled rows                 smallest slack 0.050971
-Theorem 5, sharp             smallest slack 52.621029
-Theorem 5, near-linear       smallest slack 28.256809
+Theorem 4, sharp             smallest slack 52.621029
+Theorem 4, near-linear       smallest slack 28.256809
 two sets                     smallest slack 0.000000
 entropy of S_2n              smallest slack 0.007007
+signed endpoints             smallest slack 0.000000
 all tests passed

@@ -1,4 +1,4 @@
-"""Tests for the paper "Sharp exponents for sums of dilates".  Python 3 only.
+"""Tests for the paper "Sharp leading exponents for sums of dilates".  Python 3 only.
 
 Entropies are in double precision (tolerance 1e-9), sets are counted exactly.
 Random laws live on Z/n, whose torsion the proofs have to cope with.
@@ -84,7 +84,7 @@ for _ in range(300):                      # the same with an arbitrary joint law
     ge("coupled rows", sum(H(push(diff, lambda z, i=i: z[i])) for i in range(3)),
        H(push(J, lambda z: (lin(z[:3]) - lin(z[3:])) % n)) + sum(q * H(L) for q, L in cond.values()))
 
-# 3. From inequality (12) to the constants of Theorem 5 (C is the largest value the inequality allows)
+# 3. From inequality (10) to the constants of Theorem 4 (C is the largest value the inequality allows)
 def clog(k): return (k - 1).bit_length()
 def allowed(k, r, c, t):
     u, s = clog(k), -(-r // t)
@@ -101,9 +101,9 @@ for k in [1, 2, 3, 4, 5, 8, 9, 16, 33, 100, 1000, 10 ** 5]:
         u = clog(k)
         for c in (1, 2):
             t = int(math.isqrt(r // k)) + 1
-            ge("Theorem 5, sharp", c * r + 13 * math.sqrt(k * r) + (69 + 3 * u) * k, allowed(k, r, c, t))
+            ge("Theorem 4, sharp", c * r + 13 * math.sqrt(k * r) + (69 + 3 * u) * k, allowed(k, r, c, t))
         C = allowed(k, r, 1, 1)
-        for x in (.05, .2, .5, 1, 1.5, 2, 3, 5): ge("Theorem 5, near-linear", 30 * k + k * u / x + (3 * u + 18 * r) * math.exp(x), C)
+        for x in (.05, .2, .5, 1, 1.5, 2, 3, 5): ge("Theorem 4, near-linear", 30 * k + k * u / x + (3 * u + 18 * r) * math.exp(x), C)
 
 # 4. Sets: exact counts against the bounds and the lower examples
 def dil(co, sets): 
@@ -136,6 +136,25 @@ for N in (1, 2, 3, 7, 12):
         P = conv(P, P) if len(P) < 900 else P
         if i % 2 == 0 and len(P) == 2 ** i * (N - 1) + 1:
             ge("entropy of S_2n", log(N) + i / 2 * log(2) + .18, -sum(p * log(p) for p in P if p > 0))
+
+# 6. The signed endpoint. Include torsion, K = 1, zeros and repeated terms.
+for k in (1, 2, 3, 4, 8, 9):
+    u, b = clog(k), 2 ** k
+    assert k <= 2 ** u and (k == 1 or 2 ** (u - 1) < k)
+    for w in ([b] * k, [-b] * k, [0] * k, [(-1) ** i * b for i in range(k)]):
+        assert max(map(abs, w)) <= b < 2 ** (k + 1)
+        for n, A in [(6, {0, 2, 4}), (8, {1}), (7, {1, 3, 5}), (8, {0, 1, 3})]:
+            S = {0}
+            for a in w:
+                S = {(y + a * z) % n for y in S for z in A}
+            K = Fraction(len({(x + y) % n for x in A for y in A}), len(A))
+            if K == 1:
+                assert len(S) <= len(A)
+            E = 37 * k + k * u + (3 * u + 18 * (k + 1)) * math.e
+            ge("signed endpoints", log(len(A)) + E * log(K), log(len(S)))
+for u in (3, 4, 8, 32, 100, 1000):
+    x = log(u) - 2 * log(log(u))
+    assert x > 0 and math.isclose(math.exp(x), u / log(u) ** 2, rel_tol=1e-13)
 
 for name in worst: print(f"{name:28s} smallest slack {max(worst[name], 0):.6f}")
 print("all tests passed")

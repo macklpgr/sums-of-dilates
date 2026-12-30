@@ -1,4 +1,6 @@
-# Lean 4.33.1, Mathlib v4.33.1, 28 December 2026
+# Lean 4.33.1, Mathlib v4.33.1, 29 December 2026
+# LEAN_NUM_THREADS=2 lake build (clean project, cached pinned dependencies)
+# Build completed successfully (2190 jobs).
 # lake env lean Audit.lean
 @cardinality : ∀ {G : Type} [inst : AddCommGroup G] {H : ℕ},
   2 ^ 16 ≤ H →
@@ -89,6 +91,240 @@
 @dyadic_independent_minus : ∀ {G : Type} [inst : AddCommGroup G] (t : ℕ) (P Q : Projections.Dilate.Dist G),
   (P.cv (Q.sc (-2 ^ t))).H ≤ M P Q + (2 * ↑t + 188) * d P Q
 'Projections.Dilate.dyadic_independent_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.D_difference : ∀ {G : Type} [inst : AddCommGroup G] (m : Bool) (P Q : Projections.Dilate.Dist G),
+  D m P (Q.sc (-1)) = sSup {x | ∃ W, Joins m P Q W ∧ x = (W.map fun z => z.1 - z.2).H} - M P Q
+'Projections.Dilate.Anchor.D_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.mixed_plus : ∀ {G : Type} [inst : AddCommGroup G] (m : Bool) (P Q : Projections.Dilate.Dist G)
+  {l : Many.Terms G} {r : ℕ},
+  Many.small r l →
+    (∀ z ∈ l, z.2 = P ∨ z.2 = Q) →
+      (Many.mix (Dist.point 0) l).H ≤ M P Q + (Anchor.C m (List.length l) r + 12 * ↑(List.length l)) * D m P Q
+'Projections.Dilate.Anchor.mixed_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.mixed_bound : ∀ {G : Type} [inst : AddCommGroup G] (m : Bool) (P Q : Projections.Dilate.Dist G)
+  {l : Many.Terms G} {r : ℕ},
+  Many.small r l →
+    (∀ z ∈ l, z.2 = P ∨ z.2 = Q) →
+      (Many.mix (Dist.point 0) l).H ≤ M P Q + (Anchor.C m (List.length l) r + 12 * ↑(List.length l)) * D m P (Q.sc (-1))
+'Projections.Dilate.Anchor.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.Strong.scaling : ∀ {G : Type} [inst : AddCommGroup G] {m : Bool} {k r : ℕ} {ε : ℝ}
+  {P Q : Projections.Dilate.Dist G} {l : Many.Terms G},
+  Anchor.Strong m k r ε P Q l →
+    0 < k →
+      0 < ε →
+        0 < Anchor.C m k r →
+          ∀ (j t : ℕ),
+            8 * 2 ^ (j + t) * ε ≤ 1 →
+              ∀ {B : ℝ},
+                0 ≤ B →
+                  D m (Z P Q (2 ^ j)) (Z P Q (2 ^ j)) ≤ B →
+                    (Anchor.C m k r + 36 * ↑k) * D m P Q + ↑k * ((Z P Q (2 ^ j)).H - M P Q) ≤ Anchor.C m k r * B →
+                      have N := Z P Q (2 ^ j);
+                      (N.cv (N.sc (-2 ^ t))).H - N.H ≤ Anchor.coeff m * (↑t + 1) * (B * (1 + ↑k / Anchor.C m k r) ^ t)
+'Projections.Dilate.Anchor.Strong.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Anchor.implicit_bound : ∀ (m : Bool) {k r u s t : ℕ},
+  0 < k →
+    k ≤ 2 ^ u →
+      r ≤ t * s →
+        0 < Anchor.C m k r →
+          Anchor.C m k r ≤
+            6 +
+              (↑(Anchor.bits u t) + ↑s * (Anchor.coeff m * (↑t + 1) + 2)) *
+                Anchor.envelope k (Anchor.C m k r) (Anchor.bits u t + t)
+'Projections.Dilate.Anchor.implicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.constant_bound : ∀ {k : ℕ} (m : Bool),
+  0 < k → ∀ (r : ℕ), Anchor.C m k r + 12 * ↑k ≤ Anchor.coeff m * ↑r + Anchor.paperError k r
+'Projections.Dilate.Anchor.constant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.near_bound : ∀ {k r : ℕ}, 0 < k → 0 < r → ∀ {x : ℝ}, 0 < x → Anchor.C true k r + 12 * ↑k ≤ Anchor.nearCost k r x
+'Projections.Dilate.Anchor.near_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Anchor.two_laws : ∀ {G : Type} [inst : AddCommGroup G] (P Q : Projections.Dilate.Dist G) {l : Many.Terms G} {r : ℕ},
+  0 < List.length l →
+    0 < r →
+      Many.small r l →
+        (∀ z ∈ l, z.2 = P ∨ z.2 = Q) →
+          have T := (Many.mix (Dist.point 0) l).H;
+          have E := Anchor.paperError (List.length l) r;
+          T ≤ M P Q + (↑r + E) * D true P (Q.sc (-1)) ∧
+            T ≤ M P Q + (2 * ↑r + E) * d P (Q.sc (-1)) ∧
+              ∀ (x : ℝ), 0 < x → T ≤ M P Q + Anchor.nearCost (List.length l) r x * D true P (Q.sc (-1))
+'Projections.Dilate.Anchor.two_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.cardinality_radix : ∀ {G : Type} [inst : AddCommGroup G] {A : Finset G} {r : ℕ} (w : List ℤ),
+  A.Nonempty →
+    0 < w.length →
+      Many.fits r w →
+        ↑(Many.sumset w A).card ≤
+          ↑A.card *
+            (↑(dilates 1 1 A A).card / ↑A.card) ^
+              (↑r + 13 * √(↑w.length * ↑r) + (76 + 3 * ↑(Many.bits w.length)) * ↑w.length)
+'Projections.Dilate.Many.cardinality_radix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.cardinality_sharp : ∀ {G : Type} [inst : AddCommGroup G] {A : Finset G} {r : ℕ} (w : List ℤ),
+  A.Nonempty →
+    0 < w.length →
+      0 < r →
+        Many.fits r w →
+          ∀ {x : ℝ},
+            0 < x →
+              ↑(Many.sumset w A).card ≤
+                ↑A.card * (↑(dilates 1 1 A A).card / ↑A.card) ^ Many.sharpExponent w.length (↑r) x
+'Projections.Dilate.Many.cardinality_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.fits_succ : ∀ {k : ℕ} {w : List ℤ}, Many.inclusive k w → Many.fits (k + 1) w
+'Projections.Dilate.Many.fits_succ' depends on axioms: [propext, Quot.sound]
+@Many.cardinality_inclusive : ∀ {G : Type} [inst : AddCommGroup G] {A : Finset G} (w : List ℤ),
+  A.Nonempty →
+    0 < w.length →
+      Many.inclusive w.length w →
+        ∀ {x : ℝ},
+          0 < x →
+            ↑(Many.sumset w A).card ≤
+              ↑A.card * (↑(dilates 1 1 A A).card / ↑A.card) ^ Many.sharpExponent w.length (↑w.length + 1) x
+'Projections.Dilate.Many.cardinality_inclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.bits_eq_ceil : ∀ {k : ℕ}, 1 < k → Many.bits k = ⌈Real.log ↑k / Real.log 2⌉₊
+'Projections.Dilate.Many.bits_eq_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+Many.eventually_tune_pos : ∀ᶠ (k : ℕ) in Filter.atTop, 0 < Many.tune k
+'Projections.Dilate.Many.eventually_tune_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Many.tendsto_budget_ratio : ∀ (a b c d D : ℝ),
+  Filter.Tendsto
+    (fun k =>
+      (a * ↑k + b * ↑k * ↑(Many.bits k) / Many.tune k +
+          (c * ↑(Many.bits k) + d * (D * ↑k + 1)) * Real.exp (Many.tune k)) /
+        Many.scaleRate k)
+    Filter.atTop (nhds (b / Real.log 2))
+'Projections.Dilate.Many.tendsto_budget_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Many.tendsto_sharp_ratio : ∀ (D : ℝ),
+  Filter.Tendsto
+    (fun k =>
+      (37 * ↑k + ↑k * ↑(Many.bits k) / Many.tune k +
+          (3 * ↑(Many.bits k) + 18 * (D * ↑k + 1)) * Real.exp (Many.tune k)) /
+        Many.scaleRate k)
+    Filter.atTop (nhds (1 / Real.log 2))
+'Projections.Dilate.Many.tendsto_sharp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Many.exists_rate_bound : ∃ C,
+  0 < C ∧
+    ∀ (k : ℕ),
+      3 ≤ k →
+        ∃ x,
+          0 < x ∧
+            37 * ↑k + ↑k * ↑(Many.bits k) / x + (3 * ↑(Many.bits k) + 18 * (↑k + 1)) * Real.exp x ≤
+              C * (↑k * Real.log ↑k / Real.log (Real.log (3 * ↑k)))
+'Projections.Dilate.Many.exists_rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Many.cardinality_near_linear : ∃ C,
+  0 < C ∧
+    ∀ (k : ℕ),
+      3 ≤ k →
+        ∀ (G : Type) [inst : AddCommGroup G] (A : Finset G),
+          A.Nonempty →
+            ∀ (w : List ℤ),
+              w.length = k →
+                Many.inclusive k w →
+                  ↑(Many.sumset w A).card ≤
+                    ↑A.card *
+                      (↑(dilates 1 1 A A).card / ↑A.card) ^ (C * (↑k * Real.log ↑k / Real.log (Real.log (3 * ↑k))))
+'Projections.Dilate.Many.cardinality_near_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Many.cardinality_small_bits : ∃ C,
+  0 < C ∧
+    ∀ (k : ℕ),
+      3 ≤ k →
+        ∀ (G : Type) [inst : AddCommGroup G] (A : Finset G),
+          A.Nonempty →
+            ∀ (w : List ℤ),
+              w.length = k →
+                ∀ r ≤ k,
+                  Many.fits r w →
+                    ↑(Many.sumset w A).card ≤
+                      ↑A.card *
+                        (↑(dilates 1 1 A A).card / ↑A.card) ^ (C * (↑k * Real.log ↑k / Real.log (Real.log (3 * ↑k))))
+'Projections.Dilate.Many.cardinality_small_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Many.cardinality_uniform : ∀ (D : ℝ) {δ : ℝ},
+  0 < δ →
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∀ (G : Type) [inst : AddCommGroup G] (A : Finset G),
+        A.Nonempty →
+          ∀ (w : List ℤ),
+            w.length = k →
+              ∀ (r : ℕ),
+                0 < r →
+                  ↑r ≤ D * ↑k + 1 →
+                    Many.fits r w →
+                      ↑(Many.sumset w A).card ≤
+                        ↑A.card * (↑(dilates 1 1 A A).card / ↑A.card) ^ ((1 / Real.log 2 + δ) * Many.scaleRate k)
+'Projections.Dilate.Many.cardinality_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Many.cardinality_endpoint : ∀ {δ : ℝ},
+  0 < δ →
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∀ (G : Type) [inst : AddCommGroup G] (A : Finset G),
+        A.Nonempty →
+          ∀ (w : List ℤ),
+            w.length = k →
+              (∀ a ∈ w, a.natAbs ≤ 2 ^ k) →
+                ↑(Many.sumset w A).card ≤
+                  ↑A.card *
+                    (↑(dilates 1 1 A A).card / ↑A.card) ^
+                      ((1 / Real.log 2 + δ) * (↑k * Real.log ↑k / Real.log (Real.log ↑k)))
+'Projections.Dilate.Many.cardinality_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Projections.Dilate.Many.sumset : {G : Type} → [AddCommGroup G] → List ℤ → Finset G → Finset G :=
+fun {G} [AddCommGroup G] w A => Finset.image (Gibbs.lin w.get) (Fintype.piFinset fun x => A)
+def Projections.Dilate.Many.fits : ℕ → List ℤ → Prop :=
+fun r w => ∀ a ∈ w, a.natAbs < 2 ^ r
+def Projections.Dilate.Many.inclusive : ℕ → List ℤ → Prop :=
+fun k w => ∀ a ∈ w, a.natAbs ≤ 2 ^ k
+def Projections.Dilate.Many.bits : ℕ → ℕ :=
+fun k => Nat.clog 2 k
+def Projections.Dilate.Many.tune : ℕ → ℝ :=
+fun k => Real.log ↑(Many.bits k) - 2 * Real.log (Real.log ↑(Many.bits k))
+def Projections.Dilate.Many.scaleRate : ℕ → ℝ :=
+fun k => ↑k * Real.log ↑k / Real.log (Real.log ↑k)
+def Projections.Dilate.Many.sharpExponent : ℕ → ℝ → ℝ → ℝ :=
+fun k b x => 37 * ↑k + ↑k * ↑(Many.bits k) / x + (3 * ↑(Many.bits k) + 18 * b) * Real.exp x
+def Projections.Dilate.Many.budget : ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun k r j x => 40 * ↑k + 3 * ↑k * ↑j / x + (6 * ↑j + 42 * ↑r) * Real.exp x
+def Projections.Dilate.Anchor.paperError : ℕ → ℕ → ℝ :=
+fun k r => 13 * √(↑k * ↑r) + (75 + 3 * ↑(Nat.clog 2 k)) * ↑k
+def Projections.Dilate.Anchor.nearCost : ℕ → ℕ → ℝ → ℝ :=
+fun k r x => 36 * ↑k + ↑k * ↑(Nat.clog 2 k) / x + (3 * ↑(Nat.clog 2 k) + 18 * ↑r) * Real.exp x
+def Projections.Dilate.Many.small : {G : Type} → ℕ → Many.Terms G → Prop :=
+fun {G} r l => ∀ z ∈ l, z.1.natAbs < 2 ^ r
+def Projections.Dilate.Many.mix : {G : Type} →
+  [AddCommGroup G] → Projections.Dilate.Dist G → Many.Terms G → Projections.Dilate.Dist G :=
+fun {G} [AddCommGroup G] B x => List.brecOn x (Many.mix._f B)
+def Projections.Dilate.D : {G : Type} →
+  [AddCommGroup G] → Bool → Projections.Dilate.Dist G → Projections.Dilate.Dist G → ℝ :=
+fun {G} [AddCommGroup G] m P Q => cap m P Q - M P Q
+structure Projections.Dilate.Joins {G : Type} (m : Bool) (P Q : Projections.Dilate.Dist G)
+  (W : Projections.Dilate.Dist (G × G)) : Prop
+number of parameters: 5
+fields:
+  Projections.Dilate.Joins.left : W.map Prod.fst = P
+  Projections.Dilate.Joins.right : W.map Prod.snd = Q
+  Projections.Dilate.Joins.ind : m = false → W = P.prod Q
+constructor:
+  Projections.Dilate.Joins.mk {G : Type} {m : Bool} {P Q : Projections.Dilate.Dist G}
+    {W : Projections.Dilate.Dist (G × G)} (left : W.map Prod.fst = P) (right : W.map Prod.snd = Q)
+    (ind : m = false → W = P.prod Q) : Joins m P Q W
+def Projections.Dilate.M : {G : Type} → Projections.Dilate.Dist G → Projections.Dilate.Dist G → ℝ :=
+fun {G} P Q => (P.H + Q.H) / 2
+def Projections.Dilate.d : {G : Type} → [AddCommGroup G] → Projections.Dilate.Dist G → Projections.Dilate.Dist G → ℝ :=
+fun {G} [AddCommGroup G] P Q => (P.cv Q).H - M P Q
+def Projections.Dilate.dilates : {G : Type} → [AddCommGroup G] → ℤ → ℤ → Finset G → Finset G → Finset G :=
+fun {G} [AddCommGroup G] a b A B => Finset.image (fun x => a • x.1 + b • x.2) (A ×ˢ B)
+@[backward_defeq] theorem Projections.Dilate.Many.mix.eq_1 : ∀ {G : Type} [inst : AddCommGroup G]
+  (B : Projections.Dilate.Dist G), Many.mix B [] = B :=
+fun {G} [AddCommGroup G] B => Eq.refl (Many.mix B [])
+@[backward_defeq] theorem Projections.Dilate.Many.mix.eq_2 : ∀ {G : Type} [inst : AddCommGroup G]
+  (B : Projections.Dilate.Dist G) (a : ℤ) (P : Projections.Dilate.Dist G) (l : List (ℤ × Projections.Dilate.Dist G)),
+  Many.mix B ((a, P) :: l) = (P.sc a).cv (Many.mix B l) :=
+fun {G} [AddCommGroup G] B a P l => Eq.refl (Many.mix B ((a, P) :: l))
+def Projections.Dilate.cap : {G : Type} →
+  [AddCommGroup G] → Bool → Projections.Dilate.Dist G → Projections.Dilate.Dist G → ℝ :=
+fun {G} [AddCommGroup G] m P Q => sSup {x | ∃ W, Joins m P Q W ∧ x = W.out.H}
+def Projections.Dilate.Dist.cv : {G : Type} →
+  [AddCommGroup G] → Projections.Dilate.Dist G → Projections.Dilate.Dist G → Projections.Dilate.Dist G :=
+fun {G} [AddCommGroup G] P Q => (P.prod Q).map fun z => z.1 + z.2
+def Projections.Dilate.Dist.sc : {G : Type} →
+  [AddCommGroup G] → Projections.Dilate.Dist G → ℤ → Projections.Dilate.Dist G :=
+fun {G} [AddCommGroup G] P a => P.map fun x => a • x
+def Projections.Dilate.Dist.H : {α : Type} → Projections.Dilate.Dist α → ℝ :=
+fun {α} P => Projections.ExactShin.ent P.raw id
+def Projections.Dilate.Gibbs.lin : {G : Type} → [AddCommGroup G] → {ι : Type} → [Fintype ι] → (ι → ℤ) → (ι → G) → G :=
+fun {G} [AddCommGroup G] {ι} [Fintype ι] a x => ∑ i, a i • x i
 exit 0
-# lake env leanchecker on each of the 137 modules in Projections/
-all 137 modules replayed in the kernel without error
+# lake env leanchecker (project modules named explicitly in batches of at most 18)
+All 145 proof modules, Projections and Audit replayed in the kernel without error.
